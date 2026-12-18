@@ -106,7 +106,12 @@ class MainActivity : AppCompatActivity() {
                 .build()
             analysis.setAnalyzer(executor) { analyze(it) }
             provider.unbindAll()
-            camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, prev, analysis)
+            try {
+                camera = provider.bindToLifecycle(this, CameraSelector.DEFAULT_BACK_CAMERA, prev, analysis)
+                tvStatus.text = "Camera sẵn sàng - đang quét..."
+            } catch (e: Exception) {
+                tvStatus.text = "Lỗi camera: ${e.message}"
+            }
         }, ContextCompat.getMainExecutor(this))
     }
 
@@ -123,6 +128,9 @@ class MainActivity : AppCompatActivity() {
         val img = InputImage.fromMediaImage(media, rot)
         recognizer.process(img)
             .addOnSuccessListener { onText(it) }
+            .addOnFailureListener { e ->
+                tvStatus.post { tvStatus.text = "Lỗi OCR: ${e.message}" }
+            }
             .addOnCompleteListener { proxy.close() }
     }
 
@@ -135,8 +143,13 @@ class MainActivity : AppCompatActivity() {
         // 3) chữ xếp dọc (mỗi ký tự 1 dòng): gom theo cột X rồi nối từ trên xuống
         hits += ContainerParser.find(verticalColumns(t))
 
+        val raw = t.text.replace("\n", " ").take(70)
         val best = hits.firstOrNull { it.checkOk } ?: run {
-            tvStatus.post { tvStatus.text = "Đang quét..." }
+            val guess = hits.firstOrNull()
+            tvStatus.post {
+                tvStatus.text = if (guess != null) "Gần đúng (sai check digit): ${guess.code}"
+                else "Đang quét... thấy chữ: " + raw.ifEmpty { "(chưa thấy chữ)" }
+            }
             return
         }
         // Xác nhận khi thấy cùng 1 mã ở ≥2 lần quét liên tiếp

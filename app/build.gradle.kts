@@ -19,8 +19,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Ký bằng debug key để cài được ngay (nội bộ). Muốn phát hành thì thay keystore riêng.
             signingConfig = signingConfigs.getByName("debug")
