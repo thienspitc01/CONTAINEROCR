@@ -23,9 +23,17 @@
             android:layout_margin="12dp"
             android:background="#99000000"
             android:padding="8dp"
-            android:text="Hướng camera vào số container"
+            android:text="Chạm màn hình để lấy nét. Zoom bằng thanh trượt hoặc 2 ngón tay."
             android:textColor="#FFFFFF"
             android:textSize="16sp" />
+
+        <SeekBar
+            android:id="@+id/zoomBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_margin="16dp"
+            android:max="100" />
     </FrameLayout>
 
     <LinearLayout
@@ -34,17 +42,30 @@
         android:orientation="vertical"
         android:padding="12dp">
 
-        <TextView
+        <EditText
             android:id="@+id/result"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="---- ------- -"
+            android:hint="---- ------- -"
+            android:inputType="textCapCharacters|textNoSuggestions"
             android:textColor="#00E676"
-            android:textIsSelectable="true"
-            android:textSize="40sp"
+            android:textColorHint="#555555"
+            android:textSize="38sp"
             android:textStyle="bold"
             android:typeface="monospace" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button android:id="@+id/btnCapture" android:layout_width="0dp"
+                android:layout_height="64dp" android:layout_weight="2"
+                android:text="CHỤP &amp; ĐỌC" android:textSize="18sp" />
+            <Button android:id="@+id/btnSave" android:layout_width="0dp"
+                android:layout_height="64dp" android:layout_weight="1" android:text="Lưu" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -63,7 +84,7 @@
 
         <ScrollView
             android:layout_width="match_parent"
-            android:layout_height="110dp">
+            android:layout_height="90dp">
             <TextView
                 android:id="@+id/history"
                 android:layout_width="match_parent"
